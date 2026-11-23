@@ -2,10 +2,12 @@
 Módulo de Exportación del Catálogo Excel a la Web App Estática
 Lee 'nuevo_catalogo_final_consolidado.xlsx' y genera 'web/data/productos.json'
 Copia las imágenes necesarias a 'web/images/' para garantizar que la web sea 100% autónoma.
+Utiliza mapeo dinámico por nombres de encabezado (Fila 7) para ser 100% inmune a la inserción o movimiento de columnas.
 """
 import argparse
 import json
 import shutil
+import unicodedata
 from pathlib import Path
 import openpyxl
 
@@ -18,6 +20,12 @@ WEB_IMAGES_DIR = WEB_DIR / "images"
 
 # 5 Productos piloto para el lanzamiento inicial (opcional)
 PILOT_IDS = {"LOR-0004", "LOR-0003", "LOR-0005", "LOR-0021", "LOR-0068"}
+
+def normalizar_texto(texto: str) -> str:
+    if not texto:
+        return ""
+    texto = unicodedata.normalize('NFKD', str(texto)).encode('ASCII', 'ignore').decode('utf-8')
+    return texto.lower().strip()
 
 def exportar_catalogo_a_web(solo_piloto: bool = False):
     print("=== EXPORTANDO CATÁLOGO A LA WEB APP ESTÁTICA ===")
@@ -32,18 +40,56 @@ def exportar_catalogo_a_web(solo_piloto: bool = False):
     wb = openpyxl.load_workbook(EXCEL_PATH, data_only=True)
     ws = wb["Control de Inventario"]
 
+    # 1. Mapeo Dinámico de Encabezados (Fila 7)
+    header_map = {}
+    for c in range(1, ws.max_column + 1):
+        h_val = ws.cell(7, c).value
+        if h_val:
+            key = normalizar_texto(h_val)
+            header_map[key] = c
+
+    # Helper para buscar columna con fallback
+    def get_col(possible_names, fallback):
+        for name in possible_names:
+            norm = normalizar_texto(name)
+            for k, idx in header_map.items():
+                if norm in k:
+                    return idx
+        return fallback
+
+    col_id = get_col(["id producto"], 1)
+    col_linea = get_col(["linea comercial"], 3)
+    col_nombre = get_col(["nombre comercial completo"], 4)
+    col_formato = get_col(["formato"], 5)
+    col_stock_fisico = get_col(["conteo fisico"], 8)
+    col_reservados = get_col(["reservados"], 9)
+    col_disp_web = get_col(["disponible web"], 10)
+    col_precio_mercado = get_col(["precio mercado ref."], 19)
+    col_precio_venta = get_col(["mi precio venta"], 20)
+    col_foto = get_col(["foto referencia"], 23)
+    col_resena = get_col(["resena / beneficios", "beneficios y modo"], 24)
+    col_rango = get_col(["rango precios"], 25)
+    col_titulo_ml = get_col(["titulo e-commerce", "mercado libre (seo)"], 29)
+    col_patron = get_col(["patron de cabello"], 30)
+    col_grosor = get_col(["grosor de hebra"], 31)
+    col_raiz = get_col(["estado cuero cabelludo"], 32)
+    col_quimico = get_col(["procesos quimicos"], 33)
+    col_necesidad = get_col(["necesidad principal"], 34)
+    col_paso = get_col(["paso de rutina"], 35)
+    col_ean = get_col(["codigo ean-13", "ean", "barra"], 36)
+
     productos = []
     omitidos = []
     
     for r in range(8, ws.max_row + 1):
-        id_prod = ws.cell(r, 1).value
-        if not id_prod or id_prod == "TOTALES GENERALES":
+        id_prod = ws.cell(r, col_id).value
+        if not id_prod or str(id_prod).strip() == "TOTALES GENERALES":
             continue
             
         id_str = str(id_prod).strip()
-        nombre_comercial = str(ws.cell(r, 4).value or "").strip()
+        nombre_comercial = str(ws.cell(r, col_nombre).value or "").strip()
 
-        # Filtrar productos marcados para eliminación en Columna A
+        # Filtrar productos marcados para eliminación en Columna ID
         if "eliminar" in id_str.lower() or not id_str.upper().startswith("LOR-"):
             omitidos.append((r, id_str, nombre_comercial))
             continue
@@ -51,37 +97,46 @@ def exportar_catalogo_a_web(solo_piloto: bool = False):
         if solo_piloto and id_str not in PILOT_IDS:
             continue
 
-        formato = str(ws.cell(r, 5).value or "").strip()
+        formato = str(ws.cell(r, col_formato).value or "").strip()
         
-        # Conteo Físico (Col G / 7) y Reservados (Col H / 8) -> Disponible Web (Col I / 9)
-        stock_fisico = int(ws.cell(r, 7).value or 0)
-        reservados = int(ws.cell(r, 8).value or 0)
+        # Conteo Físico y Reservados -> Disponible Web
+        raw_fisico = ws.cell(r, col_stock_fisico).value
+        raw_reservados = ws.cell(r, col_reservados).value
+        try:
+            stock_fisico = int(float(str(raw_fisico).replace(',', '.'))) if raw_fisico is not None else 0
+        except (ValueError, TypeError):
+            stock_fisico = 0
+            
+        try:
+            reservados = int(float(str(raw_reservados).replace(',', '.'))) if raw_reservados is not None else 0
+        except (ValueError, TypeError):
+            reservados = 0
+            
         stock = max(0, stock_fisico - reservados)
 
-        # Precio Mercado (Col R / 18) y Mi Precio Venta (Col S / 19)
-        raw_mercado = ws.cell(r, 18).value
+        # Precio Mercado y Mi Precio Venta
+        raw_mercado = ws.cell(r, col_precio_mercado).value
         try:
             p_mercado = int(float(str(raw_mercado).replace(',', '.'))) if raw_mercado is not None else 0
         except (ValueError, TypeError):
             p_mercado = 0
 
-        raw_venta = ws.cell(r, 19).value
+        raw_venta = ws.cell(r, col_precio_venta).value
         try:
             p_venta = int(float(str(raw_venta).replace(',', '.'))) if raw_venta is not None else 0
         except (ValueError, TypeError):
             p_venta = 0
 
-        foto = str(ws.cell(r, 22).value or "").strip()
-        resena = str(ws.cell(r, 23).value or "").strip()
-        rango = str(ws.cell(r, 24).value or "").strip()
-        fuentes = str(ws.cell(r, 26).value or "").strip()
-        titulo_ml = str(ws.cell(r, 28).value or "").strip()
-        patron = str(ws.cell(r, 29).value or "Todos").strip()
-        grosor = str(ws.cell(r, 30).value or "Todos").strip()
-        raiz = str(ws.cell(r, 31).value or "Normal, Todos").strip()
-        quimico = str(ws.cell(r, 32).value or "Natural, Todos").strip()
-        necesidad = str(ws.cell(r, 33).value or "Cuidado General").strip()
-        paso = str(ws.cell(r, 34).value or "1. Shampoo").strip()
+        foto = str(ws.cell(r, col_foto).value or "").strip()
+        resena = str(ws.cell(r, col_resena).value or "").strip()
+        rango = str(ws.cell(r, col_rango).value or "").strip()
+        titulo_ml = str(ws.cell(r, col_titulo_ml).value or "").strip()
+        patron = str(ws.cell(r, col_patron).value or "Todos").strip()
+        grosor = str(ws.cell(r, col_grosor).value or "Todos").strip()
+        raiz = str(ws.cell(r, col_raiz).value or "Normal, Todos").strip()
+        quimico = str(ws.cell(r, col_quimico).value or "Natural, Todos").strip()
+        necesidad = str(ws.cell(r, col_necesidad).value or "Cuidado General").strip()
+        paso = str(ws.cell(r, col_paso).value or "1. Shampoo").strip()
 
         # Determinar nombre de imagen (preferir formato .webp optimizado)
         foto_final = ""
@@ -102,7 +157,7 @@ def exportar_catalogo_a_web(solo_piloto: bool = False):
         # Construir registro limpio para JavaScript
         item = {
             "id": id_str,
-            "linea": str(ws.cell(r, 3).value or "").strip(),
+            "linea": str(ws.cell(r, col_linea).value or "").strip(),
             "nombre": nombre_comercial,
             "titulo_comercial": titulo_ml if titulo_ml else nombre_comercial,
             "formato": formato,
@@ -118,7 +173,8 @@ def exportar_catalogo_a_web(solo_piloto: bool = False):
             "raiz": [rz.strip() for rz in raiz.split(",")],
             "quimico": [q.strip() for q in quimico.split(",")],
             "necesidad": necesidad,
-            "paso": paso
+            "paso": paso,
+            "ean": str(ws.cell(r, col_ean).value or "").strip()
         }
         productos.append(item)
 

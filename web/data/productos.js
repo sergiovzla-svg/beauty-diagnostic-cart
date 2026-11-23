@@ -28,7 +28,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Nutrición y Brillo",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636391134"
   },
   {
     "id": "LOR-0007",
@@ -59,7 +60,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636599493"
   },
   {
     "id": "LOR-0008",
@@ -67,7 +69,7 @@ window.CATALOGO_PRODUCTOS = [
     "nombre": "Shampoo Pro Fiber Reconstruct",
     "titulo_comercial": "Shampoo L'Oréal Pro Fiber Reconstruct 250ml",
     "formato": "250ml",
-    "stock": 7,
+    "stock": 6,
     "reservados": 0,
     "precio_venta": 21890,
     "precio_mercado": 0,
@@ -90,7 +92,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636599547"
   },
   {
     "id": "LOR-0049",
@@ -121,7 +124,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474630731417"
   },
   {
     "id": "LOR-0067",
@@ -152,7 +156,8 @@ window.CATALOGO_PRODUCTOS = [
       "Canas"
     ],
     "necesidad": "Rubios y Decolorados",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636628834"
   },
   {
     "id": "LOR-0068",
@@ -183,7 +188,8 @@ window.CATALOGO_PRODUCTOS = [
       "Canas"
     ],
     "necesidad": "Rubios y Decolorados",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636628858"
   },
   {
     "id": "LOR-0002",
@@ -191,7 +197,7 @@ window.CATALOGO_PRODUCTOS = [
     "nombre": "Shampoo Serie Expert B6 + Biotin Inforcer",
     "titulo_comercial": "Shampoo L'Oréal Serie Expert B6 + Biotin Inforcer 300ml",
     "formato": "300ml",
-    "stock": 1,
+    "stock": 0,
     "reservados": 0,
     "precio_venta": 19990,
     "precio_mercado": 0,
@@ -214,7 +220,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Anti-Quiebre y Fuerza",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636483938"
   },
   {
     "id": "LOR-0056",
@@ -223,7 +230,7 @@ window.CATALOGO_PRODUCTOS = [
     "titulo_comercial": "Shampoo L'Oréal Absolut Repair Lipidium 500ml",
     "formato": "500ml",
     "stock": 0,
-    "reservados": 1,
+    "reservados": 0,
     "precio_venta": 24990,
     "precio_mercado": 0,
     "foto": "images/shampoo-absolut-repair-lipidium-500ml.webp",
@@ -245,7 +252,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636481729"
   },
   {
     "id": "LOR-0064",
@@ -275,7 +283,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Cuidado Capilar",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636502837"
   },
   {
     "id": "LOR-0063",
@@ -305,7 +314,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Cuidado Capilar",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474633001807"
   },
   {
     "id": "LOR-0062",
@@ -335,7 +345,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Frizz y Control",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474630525658"
   },
   {
     "id": "LOR-0066",
@@ -365,7 +376,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Protección Solar",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636727674"
   },
   {
     "id": "LOR-0067",
@@ -397,7 +409,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Frizz y Control",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636482429"
   },
   {
     "id": "LOR-0074",
@@ -406,7 +419,7 @@ window.CATALOGO_PRODUCTOS = [
     "titulo_comercial": "Shampoo L'Oréal Curl Contour Glycerin 300ml",
     "formato": "300ml",
     "stock": 1,
-    "reservados": 1,
+    "reservados": 0,
     "precio_venta": 19990,
     "precio_mercado": 0,
     "foto": "images/shampoo-serie-expert-curl-contour-glycerin-300ml.webp",
@@ -428,7 +441,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Definición Rizos y Ondas",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636502752"
   },
   {
     "id": "LOR-0075",
@@ -436,8 +450,8 @@ window.CATALOGO_PRODUCTOS = [
     "nombre": "Shampoo Vitamino Color A-OX",
     "titulo_comercial": "Shampoo L'Oréal Vitamino Color A-OX 300ml",
     "formato": "300ml",
-    "stock": 2,
-    "reservados": 1,
+    "stock": 1,
+    "reservados": 0,
     "precio_venta": 19990,
     "precio_mercado": 0,
     "foto": "images/shampoo-vitamino-color-a-ox-300ml.webp",
@@ -458,7 +472,8 @@ window.CATALOGO_PRODUCTOS = [
       "Mechas"
     ],
     "necesidad": "Protección Color",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636483891"
   },
   {
     "id": "LOR-0076",
@@ -488,7 +503,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Nutrición y Brillo",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636506125"
   },
   {
     "id": "LOR-0081",
@@ -519,7 +535,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "1. Shampoo"
+    "paso": "1. Shampoo",
+    "ean": "3474636730926"
   },
   {
     "id": "LOR-0006",
@@ -550,7 +567,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "3474636730773"
   },
   {
     "id": "LOR-0047",
@@ -580,7 +598,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Fijación y Estilo",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "0738678001028"
   },
   {
     "id": "LOR-0043",
@@ -588,7 +607,7 @@ window.CATALOGO_PRODUCTOS = [
     "nombre": "Tigi Acondicionador Bed Head Ego Boost Split End Mender, leave in",
     "titulo_comercial": "Tratamiento Tigi Bed Head Ego Boost Leave-in 237ml",
     "formato": "237ml",
-    "stock": 2,
+    "stock": 1,
     "reservados": 0,
     "precio_venta": 16890,
     "precio_mercado": 0,
@@ -610,7 +629,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Fijación y Estilo",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "0615908404685"
   },
   {
     "id": "LOR-0037",
@@ -640,7 +660,8 @@ window.CATALOGO_PRODUCTOS = [
       "Mechas"
     ],
     "necesidad": "Fijación y Estilo",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "0615908423136"
   },
   {
     "id": "LOR-0005",
@@ -671,7 +692,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Anti-Quiebre y Fuerza",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "3474636483976"
   },
   {
     "id": "LOR-0011",
@@ -703,7 +725,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Frizz y Control",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "3474636482443"
   },
   {
     "id": "LOR-0012",
@@ -733,7 +756,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Nutrición y Brillo",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "3474636506156"
   },
   {
     "id": "LOR-0014",
@@ -764,7 +788,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "3474636975471"
   },
   {
     "id": "LOR-0013",
@@ -795,7 +820,8 @@ window.CATALOGO_PRODUCTOS = [
       "Canas"
     ],
     "necesidad": "Rubios y Decolorados",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "3474636731190"
   },
   {
     "id": "LOR-0027",
@@ -826,7 +852,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Enlaces",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "3474636452842"
   },
   {
     "id": "LOR-0079",
@@ -834,7 +861,7 @@ window.CATALOGO_PRODUCTOS = [
     "nombre": "Acondicionador Pro Fiber Reconstruct",
     "titulo_comercial": "Acondicionador L'Oréal Pro Fiber Reconstruct 200ml",
     "formato": "200ml",
-    "stock": 4,
+    "stock": 3,
     "reservados": 0,
     "precio_venta": 18990,
     "precio_mercado": 0,
@@ -857,7 +884,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "3474630731912"
   },
   {
     "id": "LOR-0080",
@@ -888,7 +916,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "2. Acondicionador"
+    "paso": "2. Acondicionador",
+    "ean": "3474636730773"
   },
   {
     "id": "LOR-0021",
@@ -920,7 +949,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "3. Máscara"
+    "paso": "3. Máscara",
+    "ean": "3474636730995"
   },
   {
     "id": "LOR-0023",
@@ -951,7 +981,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Nutrición y Brillo",
-    "paso": "3. Máscara"
+    "paso": "3. Máscara",
+    "ean": "3474636506187"
   },
   {
     "id": "LOR-0059",
@@ -981,7 +1012,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Cuidado Capilar",
-    "paso": "3. Máscara"
+    "paso": "3. Máscara",
+    "ean": "3474636730803"
   },
   {
     "id": "LOR-0045",
@@ -1013,7 +1045,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Frizz y Control",
-    "paso": "3. Máscara"
+    "paso": "3. Máscara",
+    "ean": "3474636975624"
   },
   {
     "id": "LOR-0060",
@@ -1045,7 +1078,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Frizz y Control",
-    "paso": "3. Máscara"
+    "paso": "3. Máscara",
+    "ean": "3474636482474"
   },
   {
     "id": "LOR-0019",
@@ -1077,7 +1111,8 @@ window.CATALOGO_PRODUCTOS = [
       "Canas"
     ],
     "necesidad": "Rubios y Decolorados",
-    "paso": "3. Máscara"
+    "paso": "3. Máscara",
+    "ean": "3474636975426"
   },
   {
     "id": "LOR-0071",
@@ -1108,7 +1143,8 @@ window.CATALOGO_PRODUCTOS = [
       "Mechas"
     ],
     "necesidad": "Protección Color",
-    "paso": "3. Máscara"
+    "paso": "3. Máscara",
+    "ean": "3474636975686"
   },
   {
     "id": "LOR-0016",
@@ -1139,7 +1175,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "4. Leave-in / Crema"
+    "paso": "4. Leave-in / Crema",
+    "ean": "3474636730858"
   },
   {
     "id": "LOR-0025",
@@ -1170,7 +1207,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Definición Rizos y Ondas",
-    "paso": "4. Leave-in / Crema"
+    "paso": "4. Leave-in / Crema",
+    "ean": "3474630708525"
   },
   {
     "id": "LOR-0068",
@@ -1179,7 +1217,7 @@ window.CATALOGO_PRODUCTOS = [
     "titulo_comercial": "Spray L'Oréal Serie Expert 10 En 1 Absolut Repair 190ml",
     "formato": "190ml",
     "stock": 2,
-    "reservados": 1,
+    "reservados": 0,
     "precio_venta": 24990,
     "precio_mercado": 0,
     "foto": "images/spray-absolut-repair-10-en-1-190ml.webp",
@@ -1200,7 +1238,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Cuidado Capilar",
-    "paso": "4. Leave-in / Crema"
+    "paso": "4. Leave-in / Crema",
+    "ean": "3474636731015"
   },
   {
     "id": "LOR-0072",
@@ -1231,7 +1270,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Definición Rizos y Ondas",
-    "paso": "4. Leave-in / Crema"
+    "paso": "4. Leave-in / Crema",
+    "ean": "3474636502790"
   },
   {
     "id": "LOR-0073",
@@ -1262,7 +1302,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "4. Leave-in / Crema"
+    "paso": "4. Leave-in / Crema",
+    "ean": "3474636730858"
   },
   {
     "id": "LOR-0078",
@@ -1270,8 +1311,8 @@ window.CATALOGO_PRODUCTOS = [
     "nombre": "Leave in Inforcer B6 + Biotin",
     "titulo_comercial": "Crema Leave-in L'Oréal Leave in Inforcer B6 + Biotin 150ml",
     "formato": "150ml",
-    "stock": 1,
-    "reservados": 0,
+    "stock": 0,
+    "reservados": 1,
     "precio_venta": 21990,
     "precio_mercado": 0,
     "foto": "images/crema-inforcer-b6-biotin-150ml.webp",
@@ -1293,7 +1334,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Anti-Quiebre y Fuerza",
-    "paso": "4. Leave-in / Crema"
+    "paso": "4. Leave-in / Crema",
+    "ean": "3474636484041"
   },
   {
     "id": "LOR-0017",
@@ -1302,7 +1344,7 @@ window.CATALOGO_PRODUCTOS = [
     "titulo_comercial": "Aceite Capilar L'Oréal Mythic Oil Cabello Fino 150ml",
     "formato": "150ml",
     "stock": 0,
-    "reservados": 1,
+    "reservados": 0,
     "precio_venta": 26990,
     "precio_mercado": 0,
     "foto": "images/spray-mythic-oil-emulsion-ultra-fine-150ml.webp",
@@ -1324,7 +1366,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Nutrición y Brillo",
-    "paso": "5. Acabado / Aceite"
+    "paso": "5. Acabado / Aceite",
+    "ean": "3474636391158"
   },
   {
     "id": "LOR-0010",
@@ -1356,7 +1399,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Frizz y Control",
-    "paso": "5. Acabado / Aceite"
+    "paso": "5. Acabado / Aceite",
+    "ean": "3474636482504"
   },
   {
     "id": "LOR-0033",
@@ -1386,7 +1430,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Fijación y Estilo",
-    "paso": "5. Acabado / Peinado"
+    "paso": "5. Acabado / Peinado",
+    "ean": "30157750"
   },
   {
     "id": "LOR-0035",
@@ -1416,7 +1461,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Fijación y Estilo",
-    "paso": "5. Acabado / Spray"
+    "paso": "5. Acabado / Spray",
+    "ean": "3474636476626"
   },
   {
     "id": "LOR-0053",
@@ -1446,7 +1492,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Fijación y Estilo",
-    "paso": "5. Acabado / Spray"
+    "paso": "5. Acabado / Spray",
+    "ean": "3474630613638"
   },
   {
     "id": "LOR-0039",
@@ -1476,7 +1523,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Fijación y Estilo",
-    "paso": "5. Acabado / Spray"
+    "paso": "5. Acabado / Spray",
+    "ean": "30162822"
   },
   {
     "id": "LOR-0039",
@@ -1506,7 +1554,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Fijación y Estilo",
-    "paso": "5. Acabado / Spray"
+    "paso": "5. Acabado / Spray",
+    "ean": "3474630625082"
   },
   {
     "id": "LOR-0041",
@@ -1537,7 +1586,8 @@ window.CATALOGO_PRODUCTOS = [
       "Procesado"
     ],
     "necesidad": "Reparación y Daño",
-    "paso": "5. Acabado / Sérum"
+    "paso": "5. Acabado / Sérum",
+    "ean": "3474630732117"
   },
   {
     "id": "LOR-0029",
@@ -1567,7 +1617,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Cuidado Capilar",
-    "paso": "5. Acabado / Sérum"
+    "paso": "5. Acabado / Sérum",
+    "ean": "3474636481866"
   },
   {
     "id": "LOR-0031",
@@ -1598,7 +1649,8 @@ window.CATALOGO_PRODUCTOS = [
       "Canas"
     ],
     "necesidad": "Rubios y Decolorados",
-    "paso": "5. Acabado / Sérum"
+    "paso": "5. Acabado / Sérum",
+    "ean": "3474636629053"
   },
   {
     "id": "LOR-0061",
@@ -1628,7 +1680,8 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Densidad y Grosor",
-    "paso": "5. Acabado / Sérum"
+    "paso": "5. Acabado / Sérum",
+    "ean": "3474636645800"
   },
   {
     "id": "LOR-0070",
@@ -1658,6 +1711,7 @@ window.CATALOGO_PRODUCTOS = [
       "Todos"
     ],
     "necesidad": "Densidad y Grosor",
-    "paso": "5. Tratamiento / Acabado"
+    "paso": "5. Tratamiento / Acabado",
+    "ean": "3474630643659"
   }
 ];
