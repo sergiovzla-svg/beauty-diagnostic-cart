@@ -113,20 +113,32 @@ const QUIZ_QUESTIONS = [
       {
         id: "reparacion",
         icon: "💎",
-        title: "Reparación Profunda y Anti-Quiebre",
-        desc: "Sellar puntas partidas, reconstruir fibra rota y aportar fuerza."
+        title: "Reparación Profunda y Rescate",
+        desc: "Sellar puntas partidas, reconstruir fibra muy dañada o castigada."
       },
       {
         id: "color_brillo",
         icon: "🌟",
         title: "Brillo Radiante y Cuidado del Color",
-        desc: "Maximizar luminosidad y mantener tono vibrante de peluquería."
+        desc: "Maximizar luminosidad y mantener tintura, rubios o mechas vibrantes."
       },
       {
         id: "fuerza_resistencia",
         icon: "🛡️",
-        title: "Fuerza y Prevención de Quiebre al Peinar",
-        desc: "Cabello frágil que se rompe fácilmente durante el cepillado."
+        title: "Fuerza, Densidad y Anti-Quiebre",
+        desc: "Cabello frágil, afinado o que se rompe fácilmente al cepillarlo."
+      },
+      {
+        id: "control_frizz_rizos",
+        icon: "✨",
+        title: "Control de Frizz, Alisado o Rizos",
+        desc: "Disciplinar el encrespamiento, suavizar el liso o definir ondas y rizos."
+      },
+      {
+        id: "hidratacion_solar",
+        icon: "☀️",
+        title: "Protección Solar y Nutrición de Verano",
+        desc: "Proteger del sol, cloro o piscina y nutrir cabello reseco devolviendo suavidad."
       }
     ]
   }
@@ -845,96 +857,202 @@ function iniciarDiagnostico() {
 }
 
 // -------------------------------------------------------------
+// DETECCIÓN DE FAMILIA COMERCIAL L'ORÉAL (LÍNEA + NOMBRE + TÍTULO)
+// -------------------------------------------------------------
+function detectarFamiliaProducto(prod) {
+  const txt = normalizarTexto(`${prod.linea || ""} ${prod.nombre || ""} ${prod.titulo_comercial || ""}`);
+  if (txt.includes("solar sublime")) return "solar_sublime";
+  if (txt.includes("blondifier")) return "blondifier";
+  if (txt.includes("lumino contrast")) return "lumino_contrast";
+  if (txt.includes("vitamino")) return "vitamino_color";
+  if (txt.includes("silver")) return "silver";
+  if (txt.includes("sun-kissed") || txt.includes("blonde perfector")) return "blondifier";
+  if (txt.includes("liss unlimited") || txt.includes("prokeratin")) return "liss_unlimited";
+  if (txt.includes("curl contour")) return "curl_contour";
+  if (txt.includes("nutrifier")) return "nutrifier";
+  if (txt.includes("mythic oil")) return "mythic_oil";
+  if (txt.includes("absolut repair") || txt.includes("gold quinoa") || txt.includes("sealing repair") || txt.includes("10 en 1")) return "absolut_repair";
+  if (txt.includes("pro fiber")) return "pro_fiber";
+  if (txt.includes("inforcer")) return "inforcer";
+  if (txt.includes("serioxyl")) return "serioxyl";
+  if (txt.includes("smartbond")) return "smartbond";
+  if (txt.includes("tecni") || txt.includes("infinium") || txt.includes("hollywood waves")) return "estilismo";
+  if (txt.includes("american crew")) return "american_crew";
+  if (txt.includes("bed head")) return "bed_head";
+  return "otro";
+}
+
+// -------------------------------------------------------------
 // CÁLCULO DE RUTINA PERSONALIZADA
 // -------------------------------------------------------------
 function calcularRecomendaciones() {
   const { patron, raiz, quimico, objetivo } = state.answers;
   const items = [];
 
-  // Puntuación de afinidad según diagnóstico, tipo de paso y stock real
-  function puntuarProducto(prod, tipoPaso, lineaSeleccionada) {
+  // Puntuación de afinidad según diagnóstico, familia real, tipo de paso y stock
+  function puntuarProducto(prod, tipoPaso, familiaPrincipal) {
     if (!prod || (prod.stock !== undefined && prod.stock <= 0)) return -999;
 
-    let score = 0;
     const paso = prod.paso || "";
-    const necesidad = prod.necesidad || "";
-    const nombre = (prod.nombre || "") + " " + (prod.titulo_comercial || "");
-    const linea = prod.linea || "";
-    const patrones = Array.isArray(prod.patron) ? prod.patron : [];
-    const raices = Array.isArray(prod.raiz) ? prod.raiz : [];
-    const quimicos = Array.isArray(prod.quimico) ? prod.quimico : [];
+    const necesidad = normalizarTexto(prod.necesidad || "");
+    const txt = normalizarTexto(`${prod.linea || ""} ${prod.nombre || ""} ${prod.titulo_comercial || ""}`);
+    const familia = detectarFamiliaProducto(prod);
+    const patrones = Array.isArray(prod.patron) ? prod.patron.map(normalizarTexto) : [];
+    const raices = Array.isArray(prod.raiz) ? prod.raiz.map(normalizarTexto) : [];
+    const quimicos = Array.isArray(prod.quimico) ? prod.quimico.map(normalizarTexto) : [];
 
     // 1. Filtro estricto por paso de la rutina
     if (tipoPaso === "shampoo") {
       if (!paso.includes("Shampoo")) return -999;
     } else if (tipoPaso === "acondicionador") {
       if (!paso.includes("Acondicionador")) return -999;
+      if (familia === "american_crew") return -999;
     } else if (tipoPaso === "mascara") {
       const esMascara = paso.includes("Máscara") || paso.includes("Mscara") || paso.includes("Tratamiento");
       if (!esMascara) return -999;
     } else if (tipoPaso === "finalizador") {
       const esFinalizador = paso.includes("Leave-in") || paso.includes("Crema") || paso.includes("Acabado") || paso.includes("Sérum") || paso.includes("Srum") || paso.includes("Aceite") || paso.includes("Spray");
       if (!esFinalizador) return -999;
+      // Lacas y geles de fijación pertenecen a la sección "Complementa tu Rutina"
+      if (txt.includes("infinium") || txt.includes("fix design") || txt.includes("air fix") || txt.includes("anti-frizz") || txt.includes("transformer")) return -999;
     }
+
+    // Reglas técnicas de peluquería para evitar cruces incoherentes
+    if ((familia === "silver" || txt.includes("sun-kissed") || txt.includes("blonde perfector")) && quimico !== "decolorado") {
+      return -50;
+    }
+    if (familia === "blondifier" && quimico !== "decolorado") {
+      return -50;
+    }
+    if (familia === "curl_contour" && patron === "liso") {
+      return -50;
+    }
+    if (familia === "liss_unlimited" && patron === "rizado") {
+      return -20;
+    }
+
+    let score = 0;
 
     // 2. Objetivo Principal del Cliente (Mayor ponderación)
     if (objetivo === "reparacion") {
-      if (necesidad.includes("Reparación") || necesidad.includes("Daño") || necesidad.includes("Nutrición")) score += 10;
-      if (linea.includes("Absolut") || linea.includes("Pro Fiber") || linea.includes("Smartbond")) score += 8;
+      if (necesidad.includes("reparacion") || necesidad.includes("dano") || txt.includes("10 en 1") || txt.includes("sealing repair") || txt.includes("gold quinoa")) score += 11;
+      if (familia === "absolut_repair") {
+        // Absolut Repair priorizado en daño térmico, tinturado y natural castigado
+        score += (quimico === "decolorado") ? 7 : 10;
+      } else if (familia === "pro_fiber") {
+        // Pro Fiber priorizado en rescate químico profundo (decolorado)
+        score += (quimico === "decolorado") ? 11 : 7;
+      } else if (familia === "smartbond") {
+        score += (quimico === "decolorado") ? 10 : 5;
+      }
+      if (tipoPaso === "finalizador") {
+        if (txt.includes("10 en 1") && quimico === "danado_calor") score += 5;
+        if (txt.includes("sealing repair") && raiz === "grasa") score += 6;
+        if (txt.includes("crema absolut repair gold quinoa") && raiz === "seca") score += 5;
+        if (txt.includes("crema absolut repair gold lipidium") && patron === "rizado") score += 6;
+      }
     } else if (objetivo === "color_brillo") {
-      if (necesidad.includes("Color") || necesidad.includes("Rubios") || necesidad.includes("Brillo") || necesidad.includes("Decolorados")) score += 10;
-      if (linea.includes("Vitamino") || linea.includes("Blondifier") || linea.includes("Mythic")) score += 8;
+      if (necesidad.includes("color") || necesidad.includes("rubios") || necesidad.includes("brillo") || necesidad.includes("decolorados") || familia === "lumino_contrast") score += 10;
+      if (familia === "blondifier" && quimico === "decolorado") {
+        score += (raiz === "grasa") ? 10 : 12;
+      }
+      if (familia === "lumino_contrast" && (quimico === "decolorado" || quimico === "tinturado")) {
+        // Lumino Contrast: línea experta en mechas, reflejos y luminosidad con Vitamina E
+        if (quimico === "decolorado" && raiz === "grasa") score += 13;
+        else if (quimico === "tinturado" && raiz === "seca") score += 14;
+        else score += 9;
+      }
+      if (familia === "vitamino_color" && quimico === "tinturado") score += 13;
+      if (familia === "silver" && quimico === "decolorado") score += 11;
+      if (familia === "mythic_oil" && (quimico === "natural" || quimico === "danado_calor")) score += 13;
+      if (familia === "nutrifier" && quimico === "natural") score += 8;
+      if (txt.includes("10 en 1") && tipoPaso === "finalizador") score += 9;
+      if (txt.includes("colour goddess") && quimico === "tinturado") score += 10;
     } else if (objetivo === "fuerza_resistencia") {
-      if (necesidad.includes("Anti-Quiebre") || necesidad.includes("Fuerza") || necesidad.includes("Densidad") || necesidad.includes("Enlaces")) score += 10;
-      if (linea.includes("Inforcer") || linea.includes("Serioxyl") || linea.includes("Pro Fiber")) score += 8;
+      if (necesidad.includes("anti-quiebre") || necesidad.includes("fuerza") || necesidad.includes("densidad") || necesidad.includes("enlaces")) score += 11;
+      if (familia === "inforcer") score += 12;
+      if (familia === "serioxyl") score += 11;
+      if (familia === "smartbond" && quimico === "decolorado") score += 12;
+      if (familia === "pro_fiber") {
+        score += 9;
+        if (txt.includes("re-create") && (patron === "liso" || raiz === "grasa")) score += 5;
+        if (txt.includes("restore") && quimico === "tinturado") score += 5;
+        if (txt.includes("reconstruct") && (quimico === "decolorado" || quimico === "danado_calor")) score += 4;
+      }
+    } else if (objetivo === "control_frizz_rizos") {
+      if (patron === "rizado") {
+        if (familia === "curl_contour") score += 18;
+        if (familia === "nutrifier") score += 12;
+        if (txt.includes("hollywood waves") && raiz === "grasa") score += 15;
+      } else {
+        if (familia === "liss_unlimited") score += 16;
+        if (txt.includes("prokeratin") && !txt.includes("liss unlimited") && raiz === "grasa") score += 17;
+        if (patron === "ondulado" && familia === "curl_contour" && raiz === "seca") score += 15;
+        if (patron === "ondulado" && txt.includes("hollywood waves") && quimico === "natural") score += 14;
+        if (necesidad.includes("frizz") || necesidad.includes("rizos")) score += 6;
+      }
+    } else if (objetivo === "hidratacion_solar") {
+      if (familia === "solar_sublime") score += 20;
+      if (familia === "nutrifier") score += 15;
+      if (familia === "mythic_oil") score += 9;
+      if (txt.includes("10 en 1") && tipoPaso === "finalizador") score += 14;
+      if (familia === "curl_contour" && patron === "rizado" && tipoPaso === "finalizador") score += 15;
+      if (familia === "liss_unlimited" && patron === "liso" && tipoPaso === "finalizador") score += 13;
+      if (necesidad.includes("nutricion") || necesidad.includes("proteccion solar")) score += 6;
+      if (familia === "nutrifier" && tipoPaso === "shampoo" && raiz === "seca" && patron === "rizado") score += 7;
     }
 
     // 3. Procesos Químicos y Tratamiento de Color
     if (quimico === "decolorado") {
-      if (quimicos.includes("Decolorado") || quimicos.includes("Mechas") || quimicos.includes("Canas") || linea.includes("Blondifier") || necesidad.includes("Rubios")) score += 9;
+      if (quimicos.includes("decolorado") || quimicos.includes("mechas") || quimicos.includes("canas") || familia === "blondifier" || familia === "lumino_contrast") score += 7;
     } else if (quimico === "tinturado") {
-      if (quimicos.includes("Tinturado") || linea.includes("Vitamino") || necesidad.includes("Color")) score += 9;
+      if (quimicos.includes("tinturado") || familia === "vitamino_color" || familia === "lumino_contrast") score += 7;
     } else if (quimico === "danado_calor") {
-      if (quimicos.includes("Dañado") || quimicos.includes("Procesado") || necesidad.includes("Reparación")) score += 7;
+      if (quimicos.includes("danado") || quimicos.includes("procesado") || familia === "absolut_repair" || txt.includes("10 en 1")) score += 6;
     } else if (quimico === "natural") {
-      if (quimicos.includes("Natural") || quimicos.includes("Todos") || necesidad.includes("Nutrición")) score += 5;
+      if (quimicos.includes("natural") || quimicos.includes("todos") || necesidad.includes("nutricion")) score += 4;
     }
 
     // 4. Patrón y Textura de la Fibra Capilar
     if (patron === "rizado") {
-      if (patrones.includes("Rizado") || necesidad.includes("Rizos") || nombre.toLowerCase().includes("curl")) score += 8;
-      else if (patrones.includes("Todos")) score += 2;
+      if (patrones.includes("rizado") || necesidad.includes("rizos") || familia === "curl_contour") score += 7;
+      else if (patrones.includes("todos")) score += 2;
     } else if (patron === "ondulado") {
-      if (patrones.includes("Ondulado") || necesidad.includes("Frizz") || nombre.toLowerCase().includes("waves")) score += 6;
-      else if (patrones.includes("Todos")) score += 2;
+      if (patrones.includes("ondulado") || necesidad.includes("frizz") || txt.includes("waves")) score += 5;
+      else if (patrones.includes("todos")) score += 2;
     } else if (patron === "liso") {
-      if (patrones.includes("Liso") || linea.includes("Liss")) score += 6;
-      else if (patrones.includes("Todos")) score += 2;
+      if (patrones.includes("liso") || familia === "liss_unlimited") score += 5;
+      else if (patrones.includes("todos")) score += 2;
     }
 
-    // 5. Estado de la Raíz / Cuero Cabelludo (relevante para lavado y balance)
+    // 5. Estado de la Raíz / Cuero Cabelludo
     if (raiz === "grasa") {
-      if (raices.includes("Graso") || necesidad.includes("Purificante")) score += 8;
+      if (raices.includes("graso") || necesidad.includes("purificante")) score += 6;
+      if (txt.includes("300ml") || txt.includes("250ml")) score += 1.2;
     } else if (raiz === "seca") {
-      if (necesidad.includes("Nutrición") || raices.includes("Normal")) score += 4;
+      if (necesidad.includes("nutricion") || familia === "nutrifier" || familia === "absolut_repair") score += 4;
+      if (txt.includes("500ml") || txt.includes("gold quinoa")) score += 1.5;
+      if (txt.includes("750ml")) score += (patron === "rizado") ? 2.5 : 1.2;
+    } else if (raiz === "normal") {
+      if (raices.includes("normal")) score += 2;
     }
 
-    // 6. Sinergia de Línea (cohesión con la línea principal de tratamiento)
-    if (lineaSeleccionada && linea.toLowerCase().includes(lineaSeleccionada.toLowerCase())) {
-      score += 3;
+    // 6. Sinergia de Familia (cohesión con el shampoo principal)
+    if (familiaPrincipal && familia === familiaPrincipal) {
+      score += 4;
     }
 
-    // 7. Factor de rotación de stock (prioriza productos con stock disponible más holgado)
-    score += Math.min(prod.stock || 0, 5) * 0.2;
+    // 7. Factor de rotación de stock (suave para mantener variedad real)
+    score += Math.min(prod.stock || 0, 5) * 0.15;
 
     return score;
   }
 
-  function seleccionarMejorProducto(tipoPaso, lineaSeleccionada) {
+  function seleccionarMejorProducto(tipoPaso, familiaPrincipal) {
     const candidatos = state.catalog
       .filter(p => (p.stock || 0) > 0)
-      .map(p => ({ prod: p, score: puntuarProducto(p, tipoPaso, lineaSeleccionada) }))
-      .filter(item => item.score > -900)
+      .map(p => ({ prod: p, score: puntuarProducto(p, tipoPaso, familiaPrincipal) }))
+      .filter(item => item.score > 0)
       .sort((a, b) => b.score - a.score);
 
     return candidatos.length > 0 ? candidatos[0].prod : null;
@@ -942,16 +1060,16 @@ function calcularRecomendaciones() {
 
   // Paso 1: Shampoo ideal
   const shampoo = seleccionarMejorProducto("shampoo", null);
-  const lineaPrincipal = shampoo ? shampoo.linea : null;
+  const familiaPrincipal = shampoo ? detectarFamiliaProducto(shampoo) : null;
 
   // Paso 2: Acondicionador con sinergia
-  const acondicionador = seleccionarMejorProducto("acondicionador", lineaPrincipal);
+  const acondicionador = seleccionarMejorProducto("acondicionador", familiaPrincipal);
 
   // Paso 3: Máscara de Tratamiento Intensivo
-  const mascara = seleccionarMejorProducto("mascara", lineaPrincipal);
+  const mascara = seleccionarMejorProducto("mascara", familiaPrincipal);
 
   // Paso 4: Finalizador / Leave-in / Termoprotector
-  const finalizador = seleccionarMejorProducto("finalizador", lineaPrincipal);
+  const finalizador = seleccionarMejorProducto("finalizador", familiaPrincipal);
 
   if (shampoo) items.push({ ...shampoo, rutinaStep: "Paso 1 • Limpieza & Preparación" });
   if (acondicionador) items.push({ ...acondicionador, rutinaStep: "Paso 2 • Sellado Diario & Desenredo" });
@@ -991,11 +1109,14 @@ function renderResultados() {
   const perfilDesc = [];
   if (state.answers.quimico === "decolorado") perfilDesc.push("Decolorado / Mechas");
   else if (state.answers.quimico === "tinturado") perfilDesc.push("Color Protegido");
+  else if (state.answers.quimico === "danado_calor") perfilDesc.push("Procesado por Calor");
   else perfilDesc.push("Fibra Natural");
 
   if (state.answers.objetivo === "reparacion") perfilDesc.push("Reparación Profunda");
   else if (state.answers.objetivo === "color_brillo") perfilDesc.push("Brillo & Resplandor");
-  else perfilDesc.push("Fuerza & Anti-Quiebre");
+  else if (state.answers.objetivo === "control_frizz_rizos") perfilDesc.push("Control Frizz & Rizos");
+  else if (state.answers.objetivo === "hidratacion_solar") perfilDesc.push("Protección Solar & Nutrición");
+  else perfilDesc.push("Fuerza & Densidad");
 
   profileSummary.textContent = `Perfil detectado: ${perfilDesc.join(" • ")}`;
 
@@ -1847,7 +1968,15 @@ ${lineasProductos}
 
   // Solo incluir perfil si el pedido proviene de un diagnóstico capilar
   if (esPedidoDiagnostico) {
-    const diagnosticoTxt = `Textura: ${state.answers.patron || "Natural"} | Raíz: ${state.answers.raiz || "Normal"} | Proceso: ${state.answers.quimico || "Normal"}`;
+    const objetivoLabels = {
+      reparacion: "Reparación",
+      color_brillo: "Color y Brillo",
+      fuerza_resistencia: "Fuerza y Densidad",
+      control_frizz_rizos: "Control Frizz / Rizos",
+      hidratacion_solar: "Protección Solar y Nutrición"
+    };
+    const objTxt = objetivoLabels[state.answers.objetivo] || state.answers.objetivo || "General";
+    const diagnosticoTxt = `Textura: ${state.answers.patron || "Natural"} | Raíz: ${state.answers.raiz || "Normal"} | Proceso: ${state.answers.quimico || "Normal"} | Objetivo: ${objTxt}`;
     mensaje += `\n✨ (Perfil diagnosticado: ${diagnosticoTxt})\n`;
   }
 
