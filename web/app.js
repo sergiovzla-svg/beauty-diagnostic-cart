@@ -738,6 +738,22 @@ function bindEvents() {
       enviarPedidoWhatsApp();
     });
   }
+
+  // Cerrar modales con tecla Escape (comodidad en computador)
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const productModal = document.getElementById("product-modal");
+      const cartModal = document.getElementById("cart-detail-modal");
+      const nameModal = document.getElementById("checkout-name-modal");
+      if (nameModal && !nameModal.classList.contains("hidden")) {
+        cerrarModalNombre();
+      } else if (cartModal && !cartModal.classList.contains("hidden")) {
+        cerrarModalCarrito();
+      } else if (productModal && !productModal.classList.contains("hidden")) {
+        cerrarModal();
+      }
+    }
+  });
 }
 
 // -------------------------------------------------------------
