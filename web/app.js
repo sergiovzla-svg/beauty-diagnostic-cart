@@ -2084,15 +2084,18 @@ function ejecutarCheckoutWhatsApp(customerName) {
   const tieneProductosRutina = itemsSeleccionados.some(item => item && item.fromRoutine === true);
   const esPedidoDiagnostico = tieneProductosRutina && Boolean(state.recommendedProducts && state.recommendedProducts.length > 0);
 
+  const esUnSoloProducto = itemsSeleccionados.length === 1;
   const saludoNombre = customerName ? `¡Hola! Soy *${customerName}*.\n` : "¡Hola!\n";
   const saludo = esPedidoDiagnostico
-    ? `${saludoNombre}Acabo de realizar el diagnóstico capilar L'Oréal Professionnel en la web y me gustaría reservar los siguientes productos de mi rutina:`
-    : `${saludoNombre}Estuve revisando el catálogo online de L'Oréal Professionnel y me gustaría consultar disponibilidad y reservar los siguientes productos:`;
+    ? `${saludoNombre}Acabo de realizar el diagnóstico capilar L'Oréal Professionnel en la web y me gustaría reservar ${esUnSoloProducto ? "el siguiente producto" : "los siguientes productos"} de mi rutina:`
+    : `${saludoNombre}Estuve revisando el catálogo online de L'Oréal Professionnel y me gustaría consultar disponibilidad y reservar ${esUnSoloProducto ? "el siguiente producto" : "los siguientes productos"}:`;
+
+  const tituloLista = esUnSoloProducto ? "PRODUCTO SELECCIONADO:" : "PRODUCTOS SELECCIONADOS:";
 
   let mensaje =
     `${saludo}
 
-📋 PRODUCTOS SELECCIONADOS:
+📋 ${tituloLista}
 ${lineasProductos}
 💰 TOTAL SUGERIDO DEL PEDIDO: ${formatCLP(totalCLP)}
 📍 Entrega en San Pedro de la Paz / Concepción (a convenir)
@@ -2143,9 +2146,16 @@ function solicitarInstructivoWhatsApp() {
   const objTxt = objetivoLabels[state.answers.objetivo] || state.answers.objetivo || "General";
   const perfilTxt = `Textura: ${state.answers.patron || "Natural"} | Raíz: ${state.answers.raiz || "Normal"} | Proceso: ${state.answers.quimico || "Normal"} | Objetivo: ${objTxt}`;
 
-  const encabezadoLista = itemsSeleccionados.length > 0
-    ? "Me interesaron estos productos que seleccioné:"
-    : "Estos fueron los productos recomendados en mi diagnóstico:";
+  let encabezadoLista = "";
+  if (itemsSeleccionados.length === 1) {
+    encabezadoLista = "Me interesó este producto que seleccioné:";
+  } else if (itemsSeleccionados.length > 1) {
+    encabezadoLista = "Me interesaron estos productos que seleccioné:";
+  } else {
+    encabezadoLista = listaProductos.length === 1
+      ? "Este fue el producto recomendado en mi diagnóstico:"
+      : "Estos fueron los productos recomendados en mi diagnóstico:";
+  }
 
   const mensaje =
     `¡Hola! 👋 Acabo de hacer el diagnóstico capilar L'Oréal Professionnel en la web y me gustaría recibir el *instructivo de uso paso a paso* (orden, cantidad y frecuencia) para mi cabello.
