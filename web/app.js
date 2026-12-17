@@ -399,7 +399,7 @@ function renderCompactCards(products, containerId) {
         const rutinaCard = document.getElementById(`card-${key}`);
         if (rutinaCard) {
           rutinaCard.classList.toggle("in-cart", nowSelected);
-          rutinaCard.querySelector(".toggle-btn span").textContent = nowSelected ? "Incluido en rutina" : "Agregar a rutina";
+          rutinaCard.querySelector(".toggle-btn span").textContent = nowSelected ? "Seleccionado ✓" : "+ Agregar a mi pedido";
         }
       }
 
@@ -722,6 +722,12 @@ function bindEvents() {
 
   // Botón WhatsApp Checkout
   document.getElementById("btn-whatsapp-checkout").addEventListener("click", enviarPedidoWhatsApp);
+
+  // Botón CTA: Solicitar Instructivo de Uso Personalizado por WhatsApp
+  const btnRequestGuide = document.getElementById("btn-request-guide-whatsapp");
+  if (btnRequestGuide) {
+    btnRequestGuide.addEventListener("click", solicitarInstructivoWhatsApp);
+  }
 
   // Modal de Carrito / Revisión de Pedido
   const btnOpenCart = document.getElementById("btn-open-cart-modal");
@@ -1071,30 +1077,134 @@ function calcularRecomendaciones() {
   // Paso 4: Finalizador / Leave-in / Termoprotector
   const finalizador = seleccionarMejorProducto("finalizador", familiaPrincipal);
 
-  if (shampoo) items.push({ ...shampoo, rutinaStep: "Paso 1 • Limpieza & Preparación" });
-  if (acondicionador) items.push({ ...acondicionador, rutinaStep: "Paso 2 • Sellado Diario & Desenredo" });
-  if (mascara) items.push({ ...mascara, rutinaStep: "Paso 3 • Reparación Intensiva Semanal" });
-  if (finalizador) items.push({ ...finalizador, rutinaStep: "Paso 4 • Termoprotección & Brillo Final" });
+  if (shampoo) {
+    items.push({
+      ...shampoo,
+      rutinaStep: "Paso 1 • Limpieza & Preparación",
+      prioridad: "esencial",
+      prioridadLabel: "★ Esencial · Para empezar",
+      motivoRecomendacion: generarMotivoRecomendacion(shampoo, state.answers)
+    });
+  }
+  if (acondicionador) {
+    items.push({
+      ...acondicionador,
+      rutinaStep: "Paso 2 • Sellado Diario & Desenredo",
+      prioridad: "esencial",
+      prioridadLabel: "★ Esencial · Uso diario",
+      motivoRecomendacion: generarMotivoRecomendacion(acondicionador, state.answers)
+    });
+  }
+  if (mascara) {
+    items.push({
+      ...mascara,
+      rutinaStep: "Paso 3 • Reparación Intensiva Semanal",
+      prioridad: "opcional",
+      prioridadLabel: "✦ Opcional · 1 vez por semana",
+      motivoRecomendacion: generarMotivoRecomendacion(mascara, state.answers)
+    });
+  }
+  if (finalizador) {
+    items.push({
+      ...finalizador,
+      rutinaStep: "Paso 4 • Termoprotección & Brillo Final",
+      prioridad: "opcional",
+      prioridadLabel: "✦ Opcional · Acabado y protección",
+      motivoRecomendacion: generarMotivoRecomendacion(finalizador, state.answers)
+    });
+  }
 
   state.recommendedProducts = items;
 
-  // Actualizar carrito sin sobreescribir productos seleccionados previamente
-  items.forEach(p => {
-    const key = p.id + "_" + p.formato;
-    if (!state.cart[key]) {
-      state.cart[key] = {
-        product: p,
-        quantity: 1,
-        selected: true,
-        fromRoutine: true
-      };
-    } else {
-      state.cart[key].selected = true;
-      state.cart[key].fromRoutine = true;
+  // Limpiar selecciones automáticas de diagnósticos anteriores para evitar acumulación
+  Object.keys(state.cart).forEach(key => {
+    if (state.cart[key] && state.cart[key].fromRoutine) {
+      delete state.cart[key];
     }
   });
 
+  // Sin pre-selección: el cliente elige libremente solo los productos que desea consultar o reservar
   saveCartToStorage();
+}
+
+// -------------------------------------------------------------
+// EXPLICACIÓN BREVE Y PERSONALIZADA POR PRODUCTO (POR QUÉ + BENEFICIO)
+// -------------------------------------------------------------
+function generarMotivoRecomendacion(prod, answers) {
+  const familia = detectarFamiliaProducto(prod);
+  const txt = normalizarTexto(`${prod.nombre || ""} ${prod.titulo_comercial || ""}`);
+  const { patron, raiz, quimico, objetivo } = answers || {};
+
+  if (familia === "solar_sublime") {
+    return "Elegido para proteger tu cabello del sol, cloro y piscina: su filtro Mexoryl S.O remueve residuos y evita la resequedad manteniendo el brillo.";
+  }
+  if (familia === "blondifier") {
+    if (txt.includes("sun-kissed") || txt.includes("blonde perfector")) {
+      return "Pensado para tu cabello aclarado: neutraliza reflejos cálidos o anaranjados indeseados y prolonga un rubio luminoso de salón.";
+    }
+    return "Recomendado para tu perfil decolorado o con mechas: los polifenoles de açaí iluminan el tono rubio y suavizan la fibra aclarada.";
+  }
+  if (familia === "lumino_contrast") {
+    return "Ideal para realzar mechas y color: su fórmula con vitamina E nutre las zonas sensibilizadas y potencia el contraste y brillo sin apelmazar.";
+  }
+  if (familia === "vitamino_color") {
+    return "Seleccionado para proteger tu tintura: ayuda a fijar el pigmento por más lavados, evita el deslave prematuro y deja brillo espejo.";
+  }
+  if (familia === "silver") {
+    return "Clave para cabellos rubios, con mechas o canas: neutraliza los tonos amarillos indeseados devolviendo luminosidad y suavidad.";
+  }
+  if (familia === "liss_unlimited") {
+    return "Perfecto para controlar el frizz y la humedad: la pro-keratina alisa la cutícula dejando el cabello más dócil, suave y fácil de peinar.";
+  }
+  if (familia === "curl_contour") {
+    return "Especial para definir tu textura rizada u ondulada: la glicerina hidrata la fibra, controla el frizz y mantiene rizos elásticos sin rigidez.";
+  }
+  if (familia === "nutrifier") {
+    if (objetivo === "hidratacion_solar") {
+      return "Complemento nutritivo ideal para el verano: con glicerol y aceite de coco (sin siliconas) devuelve suavidad y ligereza sin pesar.";
+    }
+    return "Recomendado para devolver hidratación sin apelmazar: su fórmula con glicerol y aceite de coco nutre la hebra dejándola suelta y brillante.";
+  }
+  if (familia === "mythic_oil") {
+    return "Aporta luminosidad de salón a tu cabello: sus aceites nutritivos ligeros limpian suavemente dejando brillo radiante y movimiento natural.";
+  }
+  if (txt.includes("10 en 1")) {
+    return "Multiuso estrella para tu rutina: ofrece 10 beneficios en un paso — desenreda, protege del calor, controla el frizz y da brillo instantáneo.";
+  }
+  if (txt.includes("sealing repair")) {
+    return "Rescate concentrado para puntas abiertas: sella la cutícula al instante y evita que la fibra se siga partiendo sin dejar sensación grasa.";
+  }
+  if (familia === "absolut_repair") {
+    if (quimico === "danado_calor") {
+      return "Ideal para cabello expuesto a plancha o secador: repara la fibra castigada por calor, devuelve elasticidad y protege contra el quiebre.";
+    }
+    return "Tratamiento reconstructor de salón: restaura zonas debilitadas, suaviza la fibra áspera y devuelve fuerza y brillo desde el primer uso.";
+  }
+  if (familia === "pro_fiber") {
+    if (txt.includes("re-create")) {
+      return "Pensado para cabello fino o afinado: repara y aporta cuerpo sin quitar volumen ni dejar pesadez en la raíz.";
+    }
+    if (txt.includes("restore")) {
+      return "Ideal para daño medio o cabello tinturado: suaviza la fibra sensibilizada y prolonga la sensación de cabello recién salido de salón.";
+    }
+    return "Rescate intensivo para fibra muy sensibilizada: reconstruye profundamente la estructura capilar devolviendo resistencia y suavidad duradera.";
+  }
+  if (familia === "inforcer") {
+    return "Enriquecido con Vitamina B6 y Biotina: fortalece la fibra frágil desde adentro para reducir notablemente el quiebre al cepillar.";
+  }
+  if (familia === "serioxyl") {
+    return "Formulado para cabello afinado o con falta de densidad: aporta sensación de mayor grosor, cuerpo y resistencia en cada aplicación.";
+  }
+  if (familia === "smartbond") {
+    return "Tratamiento técnico post-química: refuerza los enlaces internos del cabello decolorado para mantenerlo fuerte, elástico y saludable.";
+  }
+  if (txt.includes("colour goddess")) {
+    return "Acondicionador nutritivo con aceites para cabello tinturado: desenreda con suavidad, intensifica el brillo y cuida la vitalidad del color.";
+  }
+  if (raiz === "seca" || patron === "rizado") {
+    return "Seleccionado para aportar nutrición, suavidad y mejor manejo diario acorde a la textura y necesidad de tu cabello.";
+  }
+  return "Seleccionado por su afinidad con tu diagnóstico para mejorar suavidad, brillo y protección en tu rutina diaria.";
 }
 
 // -------------------------------------------------------------
@@ -1123,7 +1233,8 @@ function renderResultados() {
   // Renderizar tarjetas de la rutina
   state.recommendedProducts.forEach(prod => {
     const key = prod.id + "_" + prod.formato;
-    const cartItem = state.cart[key] || { quantity: 1, selected: true };
+    const existingCartItem = state.cart[key];
+    const cartItem = existingCartItem || { quantity: 1, selected: false };
 
     const card = document.createElement("article");
     card.className = `product-card ${cartItem.selected ? "in-cart" : ""}`;
@@ -1139,6 +1250,14 @@ function renderResultados() {
       stockBadgeHtml = `<span class="badge-scarcity limited">✓ Stock: ${prod.stock} unidades</span>`;
     }
 
+    const priorityClass = prod.prioridad === "esencial" ? "esencial" : "opcional";
+    const priorityHtml = prod.prioridadLabel
+      ? `<span class="priority-badge ${priorityClass}">${prod.prioridadLabel}</span>`
+      : "";
+    const motivoHtml = prod.motivoRecomendacion
+      ? `<div class="recommendation-why"><strong>Por qué para ti:</strong> ${prod.motivoRecomendacion}</div>`
+      : "";
+
     card.innerHTML = `
       <div class="routine-step-tag">
         <span class="step-label">${prod.rutinaStep}</span>
@@ -1151,6 +1270,7 @@ function renderResultados() {
         </div>
         <div class="product-info">
           <div class="title-wrap" data-action="details" data-key="${key}">
+            ${priorityHtml}
             <h4 class="product-name">${prod.titulo_comercial || prod.nombre}</h4>
             <span class="product-format">Formato: ${prod.formato}</span>
           </div>
@@ -1166,10 +1286,12 @@ function renderResultados() {
         </div>
       </div>
 
+      ${motivoHtml}
+
       <div class="card-actions">
         <label class="toggle-btn">
           <input type="checkbox" id="check-${key}" ${cartItem.selected ? "checked" : ""}>
-          <span>${cartItem.selected ? "Incluido en rutina" : "Agregar a rutina"}</span>
+          <span>${cartItem.selected ? "Seleccionado ✓" : "+ Agregar a mi pedido"}</span>
         </label>
 
         <div class="qty-stepper" id="stepper-${key}" style="${cartItem.selected ? "" : "opacity: 0.3; pointer-events: none;"}">
@@ -1189,11 +1311,17 @@ function renderResultados() {
 
     const checkbox = card.querySelector(`#check-${key}`);
     checkbox.addEventListener("change", (e) => {
-      state.cart[key].selected = e.target.checked;
-      card.classList.toggle("in-cart", e.target.checked);
-      card.querySelector(".toggle-btn span").textContent = e.target.checked ? "Incluido en rutina" : "Agregar a rutina";
-      card.querySelector(`#stepper-${key}`).style.opacity = e.target.checked ? "1" : "0.3";
-      card.querySelector(`#stepper-${key}`).style.pointerEvents = e.target.checked ? "auto" : "none";
+      const isChecked = e.target.checked;
+      if (!state.cart[key]) {
+        state.cart[key] = { product: prod, quantity: 1, selected: isChecked, fromRoutine: true };
+      } else {
+        state.cart[key].selected = isChecked;
+        state.cart[key].fromRoutine = true;
+      }
+      card.classList.toggle("in-cart", isChecked);
+      card.querySelector(".toggle-btn span").textContent = isChecked ? "Seleccionado ✓" : "+ Agregar a mi pedido";
+      card.querySelector(`#stepper-${key}`).style.opacity = isChecked ? "1" : "0.3";
+      card.querySelector(`#stepper-${key}`).style.pointerEvents = isChecked ? "auto" : "none";
       actualizarBarraCheckout();
     });
 
@@ -1202,7 +1330,7 @@ function renderResultados() {
     const btnInc = card.querySelector('[data-action="inc"]');
 
     btnDec.addEventListener("click", () => {
-      if (state.cart[key].quantity > 1) {
+      if (state.cart[key] && state.cart[key].quantity > 1) {
         state.cart[key].quantity--;
         actualizarStepper(key, prod);
         actualizarBarraCheckout();
@@ -1210,6 +1338,9 @@ function renderResultados() {
     });
 
     btnInc.addEventListener("click", () => {
+      if (!state.cart[key]) {
+        state.cart[key] = { product: prod, quantity: 1, selected: true, fromRoutine: true };
+      }
       if (state.cart[key].quantity < prod.stock) {
         state.cart[key].quantity++;
         actualizarStepper(key, prod);
@@ -1242,7 +1373,8 @@ function renderResultados() {
       </div>
       <div class="comp-grid" id="complementary-grid"></div>
     `;
-    container.after(compSection);
+    const anchor = document.getElementById("guide-cta-box") || container;
+    anchor.after(compSection);
     renderCompactCards(productosComplementarios, "complementary-grid");
   }
 
@@ -1456,7 +1588,7 @@ function renderCatalogo() {
           const rutinaCard = document.getElementById(`card-${key}`);
           if (rutinaCard) {
             rutinaCard.classList.toggle("in-cart", isChecked);
-            rutinaCard.querySelector(".toggle-btn span").textContent = isChecked ? "Incluido en rutina" : "Agregar a rutina";
+            rutinaCard.querySelector(".toggle-btn span").textContent = isChecked ? "Seleccionado ✓" : "+ Agregar a mi pedido";
           }
         }
 
@@ -1633,7 +1765,7 @@ function abrirModal(prod, key) {
     const card = document.getElementById(`card-${key}`);
     if (card) {
       card.classList.add("in-cart");
-      card.querySelector(".toggle-btn span").textContent = "Incluido en rutina";
+      card.querySelector(".toggle-btn span").textContent = "Seleccionado ✓";
       const st = card.querySelector(`#stepper-${key}`);
       if (st) {
         st.style.opacity = "1";
@@ -1857,7 +1989,7 @@ function sincronizarDesmarcarProducto(key) {
   const rutinaCard = document.getElementById(`card-${key}`);
   if (rutinaCard) {
     rutinaCard.classList.remove("in-cart");
-    rutinaCard.querySelector(".toggle-btn span").textContent = "Agregar a rutina";
+    rutinaCard.querySelector(".toggle-btn span").textContent = "+ Agregar a mi pedido";
     const st = rutinaCard.querySelector(`#stepper-${key}`);
     if (st) {
       st.style.opacity = "0.3";
@@ -1988,5 +2120,46 @@ ${lineasProductos}
   showToast("Conectando con WhatsApp para confirmar tu reserva...", "success", 3000);
 
   // Abrir WhatsApp en nueva pestaña o aplicación nativa del teléfono
+  window.open(url, "_blank");
+}
+
+// -------------------------------------------------------------
+// CTA: SOLICITAR INSTRUCTIVO PERSONALIZADO DE USO POR WHATSAPP
+// -------------------------------------------------------------
+function solicitarInstructivoWhatsApp() {
+  const objetivoLabels = {
+    reparacion: "Reparación",
+    color_brillo: "Color y Brillo",
+    fuerza_resistencia: "Fuerza y Densidad",
+    control_frizz_rizos: "Control Frizz / Rizos",
+    hidratacion_solar: "Protección Solar y Nutrición"
+  };
+
+  const itemsSeleccionados = Object.values(state.cart).filter(item => item && item.selected);
+  const listaProductos = itemsSeleccionados.length > 0
+    ? itemsSeleccionados.map(item => `• ${item.product.titulo_comercial || item.product.nombre} (${item.product.formato})`)
+    : (state.recommendedProducts || []).map(p => `• ${p.titulo_comercial || p.nombre} (${p.formato})`);
+
+  const objTxt = objetivoLabels[state.answers.objetivo] || state.answers.objetivo || "General";
+  const perfilTxt = `Textura: ${state.answers.patron || "Natural"} | Raíz: ${state.answers.raiz || "Normal"} | Proceso: ${state.answers.quimico || "Normal"} | Objetivo: ${objTxt}`;
+
+  const encabezadoLista = itemsSeleccionados.length > 0
+    ? "Me interesaron estos productos que seleccioné:"
+    : "Estos fueron los productos recomendados en mi diagnóstico:";
+
+  const mensaje =
+    `¡Hola! 👋 Acabo de hacer el diagnóstico capilar L'Oréal Professionnel en la web y me gustaría recibir el *instructivo de uso paso a paso* (orden, cantidad y frecuencia) para mi cabello.
+
+✨ Mi perfil: ${perfilTxt}
+
+📖 ${encabezadoLista}
+${listaProductos.join("\n")}
+
+¡Muchas gracias!`;
+
+  const phone = CONFIG.WHATSAPP_PHONE.replace(/\D/g, "");
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(mensaje)}`;
+
+  showToast("Abriendo WhatsApp para enviarte tu guía de uso personalizada...", "success", 3000);
   window.open(url, "_blank");
 }
