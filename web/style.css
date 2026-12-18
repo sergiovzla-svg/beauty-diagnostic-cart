@@ -2887,15 +2887,16 @@ body {
   box-shadow: 0 0 40px rgba(17, 17, 19, 0.08);
 }
 
-/* Encabezado negro mate elegante con acento dorado (contraste de lujo) */
+/* Cinta superior champagne clara para enmarcar y destacar el header negro */
 .top-announcement-bar {
-  background: #111113;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-  color: #E5E5E7;
+  background: #F3EFE6;
+  border-bottom: 1px solid #E2D9C2;
+  color: #27272A;
 }
 
 .top-announcement-bar strong {
-  color: #FFFFFF;
+  color: #111113;
+  font-weight: 700;
 }
 
 .luxury-header {
@@ -3003,16 +3004,18 @@ body {
   color: #8F6A14;
 }
 
-/* Botones principales negro sólido de alta gama */
+/* Botones principales dorado cálido con alto contraste negro */
 .btn-primary {
-  background: #111113;
-  color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(17, 17, 19, 0.16);
+  background: linear-gradient(135deg, #E4C562 0%, #D4AF37 50%, #B9901E 100%);
+  color: #111113;
+  border: 1px solid #B5891E;
+  box-shadow: 0 6px 20px rgba(185, 144, 30, 0.32);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #27272A;
+  background: linear-gradient(135deg, #EBD075 0%, #DBB946 50%, #C49B26 100%);
   filter: none;
+  box-shadow: 0 8px 24px rgba(185, 144, 30, 0.42);
 }
 
 .btn-secondary-catalog {
