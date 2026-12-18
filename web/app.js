@@ -278,7 +278,7 @@ function getCategoryInfo(product) {
       category: "cuidado",
       label: "Protección Solar",
       badge: "☀️ Especial Verano · UV",
-      color: "#F97316",
+      color: "#C2410C",
       tip: "Protege del sol, cloro y piscina"
     };
   }
@@ -288,7 +288,7 @@ function getCategoryInfo(product) {
       category: "estilismo",
       label: "Estilismo",
       badge: "✂️ Estilismo Profesional",
-      color: "#8B5CF6"
+      color: "#6D28D9"
     };
   }
   if (linea === "smartbond") {
@@ -296,7 +296,7 @@ function getCategoryInfo(product) {
       category: "complemento",
       label: "Tratamiento Técnico",
       badge: "🔬 Post-Química",
-      color: "#0EA5E9",
+      color: "#0369A1",
       tip: "Ideal si realizas decoloraciones o tinturas"
     };
   }
@@ -305,7 +305,7 @@ function getCategoryInfo(product) {
       category: "complemento",
       label: "Complemento",
       badge: "💧 Leave-in",
-      color: "#0EA5E9"
+      color: "#0369A1"
     };
   }
   if (linea === "american crew") {
@@ -313,7 +313,7 @@ function getCategoryInfo(product) {
       category: "para-ellos",
       label: "Para Ellos",
       badge: "👔 Para Ellos · Regalo Ideal",
-      color: "#F59E0B"
+      color: "#92400E"
     };
   }
   return { category: "cuidado", label: "Cuidado Capilar", badge: null, color: null };
@@ -1733,8 +1733,8 @@ function abrirModal(prod, key) {
   document.getElementById("modal-price").textContent = formatCLP(prod.precio_venta);
   document.getElementById("modal-market-range").textContent = prod.rango_mercado ? `Precio mercado: ${prod.rango_mercado}` : "";
 
-  // Separar descripción y modo de uso si vienen juntos en la reseña
-  const resena = prod.resena || "";
+  // Limpiar posibles asteriscos Markdown literales del Excel
+  const resena = (prod.resena || "").replace(/\*\*/g, "");
   let descText = resena;
   let usageText = "";
 
