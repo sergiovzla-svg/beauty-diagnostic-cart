@@ -123,10 +123,10 @@ const QUIZ_QUESTIONS = [
         desc: "Maximizar luminosidad y mantener tintura, rubios o mechas vibrantes."
       },
       {
-        id: "fuerza_resistencia",
-        icon: "🛡️",
-        title: "Fuerza, Densidad y Anti-Quiebre",
-        desc: "Cabello frágil, afinado o que se rompe fácilmente al cepillarlo."
+        id: "hidratacion_solar",
+        icon: "☀️",
+        title: "Protección Solar y Nutrición de Verano",
+        desc: "Proteger del sol, cloro o piscina y nutrir cabello reseco devolviendo suavidad."
       },
       {
         id: "control_frizz_rizos",
@@ -135,10 +135,10 @@ const QUIZ_QUESTIONS = [
         desc: "Disciplinar el encrespamiento, suavizar el liso o definir ondas y rizos."
       },
       {
-        id: "hidratacion_solar",
-        icon: "☀️",
-        title: "Protección Solar y Nutrición de Verano",
-        desc: "Proteger del sol, cloro o piscina y nutrir cabello reseco devolviendo suavidad."
+        id: "fuerza_resistencia",
+        icon: "🛡️",
+        title: "Fuerza, Densidad y Anti-Quiebre",
+        desc: "Cabello frágil, afinado o que se rompe fácilmente al cepillarlo."
       }
     ]
   }
@@ -271,6 +271,17 @@ function formatCLP(amount) {
 // -------------------------------------------------------------
 function getCategoryInfo(product) {
   const linea = (product.linea || "").toLowerCase().trim();
+  const nombre = (product.nombre || "").toLowerCase();
+
+  if (nombre.includes("solar sublime")) {
+    return {
+      category: "cuidado",
+      label: "Protección Solar",
+      badge: "☀️ Especial Verano · UV",
+      color: "#F97316",
+      tip: "Protege del sol, cloro y piscina"
+    };
+  }
 
   if (linea.startsWith("tecni") || linea === "infinium pure") {
     return {
@@ -428,8 +439,13 @@ function renderCompactCards(products, containerId) {
 // RENDERIZADO DEL BANNER HERO DE OFERTAS FLASH
 // -------------------------------------------------------------
 function renderFlashBanner() {
-  const productosFlash = state.catalog.filter(p => getCategoryInfo(p).category !== "cuidado" && (p.stock || 0) > 0);
-  renderCompactCards(productosFlash, "flash-offers-grid");
+  const solarDestacado = state.catalog.filter(p =>
+    (p.nombre || "").toLowerCase().includes("solar sublime") && (p.stock || 0) > 0
+  );
+  const otrosFlash = state.catalog.filter(p =>
+    getCategoryInfo(p).category !== "cuidado" && (p.stock || 0) > 0
+  );
+  renderCompactCards([...solarDestacado, ...otrosFlash], "flash-offers-grid");
 }
 
 // -------------------------------------------------------------
